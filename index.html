@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Warung Annisa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cream: #F6EEDC;
+            --cream2: #FCF8EE;
+            --line: #E6DAC0;
+            --blue: #1E4D8C;
+            --blue-d: #143A6E;
+            --ink: #1B2B45;
+            --mute: #6F7B8E;
+            --orange: #F28C28;
+            --orange-d: #D9741A;
+            --rail: #1E4D8C;
+
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            height: 100%;
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--cream);
+            color: var(--ink);
+            font: 15px/1.55 Inter, Arial, sans-serif;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: Poppins, Inter, sans-serif;
+            margin: 0;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 auto auto 0;
+            width: 100%;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--cream);
+            z-index: 60;
+        }
+
+        .bgshape {
+            position: fixed;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background: var(--blue);
+            opacity: .07;
+        }
+
+        .rail {
+            position: fixed;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            background: var(--rail);
+            border-radius: 28px;
+            padding: 12px 9px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            box-shadow: 0 10px 30px rgba(20, 58, 110, .25);
+        }
+
+        .rail .logo {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .rail button {
+            position: relative;
+            width: 46px;
+            height: 46px;
+            border: 0;
+            border-radius: 16px;
+            background: none;
+            color: #D5E1F2;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+            transition: background .2s, color .2s;
+        }
+
+        .rail button svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .rail button:hover {
+            background: rgba(255, 255, 255, .14);
+            color: #fff;
+        }
+
+        .rail button.active {
+            background: var(--cream);
+            color: var(--blue);
+        }
+
+        .rail button span {
+            position: absolute;
+            left: 58px;
+            white-space: nowrap;
+            background: var(--ink);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 10px;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-6px);
+            transition: .2s;
+        }
+
+        .rail button:hover span,
+        .rail button:focus-visible span {
+            opacity: 1;
+            transform: none;
+        }
+
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible {
+            outline: 3px solid var(--orange);
+            outline-offset: 2px;
+        }
+
+        .pill {
+            position: fixed;
+            top: calc(14px + env(safe-area-inset-top, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 55;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(252, 248, 238, .88);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            padding: 7px 8px 7px 18px;
+            box-shadow: 0 8px 24px rgba(30, 77, 140, .15);
+            max-width: calc(100% - 24px);
+            white-space: nowrap;
+        }
+
+        .pill b {
+            font-family: Poppins, sans-serif;
+            font-weight: 600;
+            color: var(--blue);
+        }
+
+        .pill small {
+            color: var(--mute);
+        }
+
+        .pill button {
+            border: 0;
+            background: var(--orange);
+            color: #fff;
+            border-radius: 999px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .pill button:hover {
+            background: var(--orange-d);
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+            margin-left: 86px;
+            padding: 84px 28px 20px;
+            max-width: 1280px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border-radius: 26px;
+            background: var(--blue);
+            color: #fff;
+            min-height: 210px;
+            margin-bottom: 22px;
+        }
+
+        #hero {
+            position: absolute;
+            inset: 0;
+        }
+
+        .hero-in {
+            position: relative;
+            z-index: 2;
+            padding: 38px 36px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            margin: 8px 0 0;
+            color: #DCE7F6;
+            max-width: 46ch;
+        }
+
+        .px {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+            font-size: 54px;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .25));
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .cards > div,
+        .panel {
+            background: rgba(252, 248, 238, .84);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .cards small {
+            color: var(--mute);
+        }
+
+        .cards h2 {
+            font-size: 22px;
+            color: var(--blue);
+            margin: 8px 0 2px;
+        }
+
+        .panel {
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: var(--blue);
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin: 13px 0 6px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .panel form {
+            max-width: 480px;
+        }
+
+        .btn {
+            display: inline-block;
+            border: 0;
+            border-radius: 10px;
+            background: var(--orange);
+            color: #fff;
+            font-weight: 600;
+            padding: 11px 20px;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .btn:hover {
+            background: var(--orange-d);
+        }
+
+        .btn.ghost {
+            background: transparent;
+            color: var(--blue);
+            border: 1px solid var(--blue);
+        }
+
+        .btn.ghost:hover {
+            background: rgba(30, 77, 140, .08);
+        }
+
+        .dateform {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            max-width: 360px;
+            margin-bottom: 18px;
+        }
+
+        .dateform .btn {
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .tablewrap {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+        }
+
+        td, th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        th {
+            color: var(--blue);
+            background: #F1E7CF;
+            font-weight: 600;
+        }
+
+        .acts {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mini {
+            border: 1px solid var(--blue);
+            background: none;
+            color: var(--blue);
+            border-radius: 8px;
+            padding: 5px 12px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .mini:hover {
+            background: rgba(30, 77, 140, .08);
+        }
+
+        .mini.del {
+            border-color: var(--orange);
+            color: var(--orange-d);
+        }
+
+        .mini.del:hover {
+            background: rgba(242, 140, 40, .12);
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            z-index: 80;
+            background: var(--blue);
+            color: #fff;
+            padding: 13px 18px;
+            border-radius: 14px;
+            box-shadow: 0 10px 28px rgba(20, 58, 110, .3);
+            max-width: 80%;
+        }
+
+        .toast.error {
+            background: #A93226;
+        }
+
+        .empty {
+            color: var(--mute);
+        }
+
+        .bgimg {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: .12;
+            filter: saturate(.75);
+        }
+
+        .modalbg {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            background: rgba(20, 40, 70, .45);
+            display: grid;
+            place-items: center;
+            padding: 16px;
+        }
+
+        .modal {
+            background: var(--cream2);
+            border-radius: 20px;
+            padding: 26px;
+            width: min(440px, 100%);
+            max-height: 90vh;
+            overflow: auto;
+        }
+
+        .modal h2 {
+            color: var(--blue);
+            font-size: 19px;
+        }
+
+        .modal .row {
+            display: flex;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .modal .row .btn {
+            flex: 1;
+        }
+
+        .loginbg {
+            position: relative;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            background: var(--blue);
+            overflow: hidden;
+        }
+
+        #vlogin {
+            position: absolute;
+            inset: 0;
+        }
+
+        .login {
+            position: relative;
+            z-index: 2;
+            background: var(--cream2);
+            width: min(410px, 92%);
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(10, 30, 60, .35);
+        }
+
+        .login h1 {
+            color: var(--blue);
+            font-size: 26px;
+        }
+
+        .login p {
+            color: var(--mute);
+            margin: 6px 0 10px;
+        }
+
+        .login .btn {
+            width: 100%;
+        }
+
+        .login small {
+            color: var(--mute);
+            display: block;
+            margin-top: 12px;
+        }
+
+        .err {
+            color: #A93226;
+            font-size: 13px;
+            min-height: 18px;
+            margin-top: 8px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mute);
+            font-size: 12px;
+            padding: 18px;
+        }
+
+        @media (max-width: 850px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main {
+                margin-left: 0;
+                padding: 84px 14px 96px;
+            }
+
+            .rail {
+                top: auto;
+                bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+                left: 50%;
+                transform: translateX(-50%);
+                flex-direction: row;
+                border-radius: 24px;
+                padding: 8px 10px;
+            }
+
+            .rail .logo {
+                display: none;
+            }
+
+            .rail button span {
+                display: none;
+            }
+
+            .pill small {
+                display: none;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .dateform {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .px {
+                font-size: 40px;
+            }
+        }
+
+        .fl {
+            position: absolute;
+            filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .25));
+            animation: fl 6s ease-in-out infinite;
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-14px) rotate(4deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
+
+            .fl {
+                animation: none;
+            }
+        }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+</head>
+
+<body>
+    <div id="app"></div>
+
+    <script>
+        const KEY = 'warungAnnisaDataV1';
+
+        const seed = {
+            products: [
+                {
+                    id: 1,
+                    name: 'Ice Cream Cokelat',
+                    category: 'Ice Cream',
+                    price: 5000,
+                    stock: 20
+                },
+                {
+                    id: 2,
+                    name: 'Ice Cream Stroberi',
+                    category: 'Ice Cream',
+                    price: 5000,
+                    stock: 15
+                },
+                {
+                    id: 3,
+                    name: 'Keripik',
+                    category: 'Jajanan',
+                    price: 2000,
+                    stock: 30
+                },
+                {
+                    id: 4,
+                    name: 'Wafer',
+                    category: 'Jajanan',
+                    price: 1500,
+                    stock: 25
+                }
+            ],
+            sales: [],
+            movements: []
+        };
+
+        let db;
+
+        try {
+            db = JSON.parse(localStorage.getItem(KEY) || 'null');
+        } catch (e) {
+            db = null;
+        }
+
+        db = db || seed;
+
+        let page = 'dashboard';
+        let reportDate = today();
+        let modal = null;
+        let vanta = null;
+        let loggedIn = false;
+
+        try {
+            loggedIn = sessionStorage.getItem('waLogin') === '1';
+        } catch (e) {}
+
+        function save() {
+            try {
+                localStorage.setItem(KEY, JSON.stringify(db));
+            } catch (e) {}
+        }
+
+        function today() {
+            return new Date().toLocaleDateString('en-CA');
+        }
+
+        function rupiah(n) {
+            return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+        }
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[c]));
+        }
+
+        const CONE = `
+            <svg viewBox="0 0 80 132" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 66 40 128 64 66Z" fill="#E3A857"/>
+                <path d="M24 76h32M29 90h22M34 104h12M26 68l16 56M54 68 38 124"
+                    stroke="#B9782F"
+                    stroke-width="2"
+                    fill="none"/>
+                <circle cx="40" cy="56" r="25" fill="#7B4A2D"/>
+                <circle cx="40" cy="32" r="21" fill="#F4A6B7"/>
+                <circle cx="40" cy="12" r="5" fill="#D83A3A"/>
+            </svg>
+        `;
+
+        const CHIPS = `
+            <svg viewBox="0 0 70 100" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="6" width="54" height="88" rx="5" fill="#F28C28"/>
+                <path d="M8 11a5 5 0 0 1 5-5h44a5 5 0 0 1 5 5v5H8zM8 84h54v5a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z"
+                    fill="#D9741A"/>
+                <circle cx="35" cy="50" r="19" fill="#F6EEDC"/>
+                <path d="M24 50c4-9 9-9 11 0s7 9 11 0"
+                    stroke="#E3A857"
+                    stroke-width="4"
+                    fill="none"
+                    stroke-linecap="round"/>
+            </svg>
+        `;
+
+        const WAFER = `
+            <svg viewBox="0 0 100 60" xmlns="http://www.w3.org/2000/svg"
+                style="transform:rotate(-12deg)">
+                <rect x="4" y="4" width="92" height="12" rx="4" fill="#E8B35E"/>
+                <rect x="4" y="17" width="92" height="6" fill="#F6EEDC"/>
+                <rect x="4" y="24" width="92" height="12" fill="#E8B35E"/>
+                <rect x="4" y="37" width="92" height="6" fill="#F6EEDC"/>
+                <rect x="4" y="44" width="92" height="12" rx="4" fill="#E8B35E"/>
+                <path d="M20 4v12M40 4v12M60 4v12M80 4v12M20 24v12M40 24v12M60 24v12M80 24v12M20 44v12M40 44v12M60 44v12M80 44v12"
+                    stroke="#C98F3A"
+                    stroke-width="1.5"/>
+            </svg>
+        `;
+
+        const POP = `
+            <svg viewBox="0 0 50 110" xmlns="http://www.w3.org/2000/svg">
+                <rect x="21" y="70" width="8" height="38" rx="4" fill="#E3A857"/>
+                <path d="M8 70V24a17 17 0 0 1 34 0v46z" fill="#F4A6B7"/>
+                <path d="M8 40h34v12H8z" fill="#F6EEDC"/>
+            </svg>
+        `;
+
+        const ART = `
+            <span class="fl" style="left:8%;top:12%;width:110px">${CONE}</span>
+            <span class="fl" style="right:10%;top:18%;width:90px;animation-delay:-2s">${CHIPS}</span>
+            <span class="fl" style="left:14%;bottom:12%;width:130px;animation-delay:-4s">${WAFER}</span>
+            <span class="fl" style="right:13%;bottom:10%;width:64px;animation-delay:-1s">${POP}</span>
+        `;
+
+        const M = window.Motion;
+
+        function anim(el, k, o) {
+            try {
+                return M && M.animate ? M.animate(el, k, o) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        const IC = {
+            dashboard: '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+
+            products: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+
+            stock: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+
+            sales: '<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.8L20 7H6"/>',
+
+            report: '<path d="M5 21V10M12 21V4M19 21v-7"/>'
+        };
+
+        const NAV = [
+            ['dashboard', 'Dashboard'],
+            ['products', 'Data Barang'],
+            ['stock', 'Stok Masuk'],
+            ['sales', 'Penjualan'],
+            ['report', 'Laporan Harian']
+        ];
+
+        const TITLES = {
+            dashboard: 'Dashboard',
+            products: 'Data Barang',
+            stock: 'Stok Masuk',
+            sales: 'Transaksi Penjualan',
+            report: 'Laporan Harian'
+        };
+
+        const SUB = {
+            dashboard: 'Ringkasan pendapatan dan stok hari ini.',
+            products: 'Tambah, ubah, atau hapus barang dagangan.',
+            stock: 'Catat barang yang baru masuk.',
+            sales: 'Catat setiap barang yang terjual.',
+            report: 'Lihat pendapatan untuk tanggal yang dipilih.'
+        };
+
+        function railBtn(p, l) {
+            return `
+                <button
+                    class="${page === p ? 'active' : ''}"
+                    aria-label="${l}"
+                    onclick="go('${p}')"
+                >
+                    <svg viewBox="0 0 24 24">${IC[p]}</svg>
+                    <span>${l}</span>
+                </button>
+            `;
+        }
+
+        function productRows(act) {
+            return db.products.map(p => `
+                <tr>
+                    <td>${esc(p.name)}</td>
+                    <td>${esc(p.category)}</td>
+                    <td>${rupiah(p.price)}</td>
+                    <td>${p.stock}</td>
+                    ${
+                        act
+                        ? `
+                            <td>
+                                <div class="acts">
+                                    <button type="button" class="mini" data-act="edit" data-id="${esc(String(p.id))}">
+                                        Edit
+                                    </button>
+                                    <button type="button" class="mini del" data-act="del" data-id="${esc(String(p.id))}">
+                                        Hapus
+                                    </button>
+                                </div>
+                            </td>
+                        `
+                        : ''
+                    }
+                </tr>
+            `).join('') || `
+                <tr>
+                    <td colspan="${act ? 5 : 4}" class="empty">
+                        Belum ada barang. Tambahkan lewat formulir di atas.
+                    </td>
+                </tr>
+            `;
+        }
+
+        function productOptions() {
+            return db.products.map(p => `
+                <option value="${p.id}">
+                    ${esc(p.name)} (${esc(p.category)}), stok ${p.stock}
+                </option>
+            `).join('');
+        }
+
+        function daySales(d) {
+            return db.sales.filter(s => s.date === d);
+        }
+
+        function totals(d) {
+            let r = {
+                Jajanan: {
+                    qty: 0,
+                    income: 0
+                },
+                'Ice Cream': {
+                    qty: 0,
+                    income: 0
+                }
+            };
+
+            daySales(d).forEach(s => {
+                let p = db.products.find(x => x.id === s.productId);
+                let c = p?.category || s.category;
+
+                if (!r[c]) return;
+
+                r[c].qty += s.qty;
+                r[c].income += s.subtotal;
+            });
+
+            return r;
+        }
+
+        function salesTable(d) {
+            return daySales(d).slice().reverse().map(s => `
+                <tr>
+                    <td>${esc(s.time)}</td>
+                    <td>${esc(s.invoice)}</td>
+                    <td>${esc(s.name)}</td>
+                    <td>${esc(s.category)}</td>
+                    <td>${s.qty}</td>
+                    <td>${rupiah(s.subtotal)}</td>
+                </tr>
+            `).join('') || `
+                <tr>
+                    <td colspan="6" class="empty">
+                        Belum ada transaksi pada tanggal ini.
+                    </td>
+                </tr>
+            `;
+        }
+
+        function card(l, v, s = '') {
+            return `
+                <div class="reveal">
+                    <small>${l}</small>
+                    <h2>${v}</h2>
+                    ${s ? `<small>${s}</small>` : ''}
+                </div>
+            `;
+        }
+
+        function toast(msg, err) {
+            document.querySelector('.toast')?.remove();
+
+            let t = document.createElement('div');
+
+            t.className = 'toast' + (err ? ' error' : '');
+            t.setAttribute('role', 'status');
+            t.textContent = msg;
+
+            document.body.appendChild(t);
+
+            anim(
+                t,
+                {
+                    opacity: [0, 1],
+                    transform: [
+                        'translateY(16px) scale(.96)',
+                        'translateY(0) scale(1)'
+                    ]
+                },
+                {
+                    duration: .4
+                }
+            );
+
+            setTimeout(() => {
+                anim(t, { opacity: 0 }, { duration: .3 });
+                setTimeout(() => t.remove(), 320);
+            }, 3200);
+        }
+
+        function killFx() {
+            try {
+                vanta && vanta.destroy();
+            } catch (e) {}
+
+            vanta = null;
+
+            window.ScrollTrigger &&
+            ScrollTrigger.getAll().forEach(t => t.kill());
+        }
+
+        function mkVanta() {}
+
+        function login() {
+            killFx();
+
+            document.body.className = '';
+
+            document.getElementById('app').innerHTML = `
+                <div class="loginbg">
+                    <div id="vlogin">${ART}</div>
+
+                    <main class="login" style="margin:0;padding:32px">
+                        <h1>Warung Annisa</h1>
+
+                        <p>
+                            Catat stok dan pendapatan warung dalam satu tempat.
+                        </p>
+
+                        <form id="loginForm">
+                            <label>Username</label>
+                            <input
+                                name="username"
+                                required
+                                autocomplete="username"
+                            >
+
+                            <label>Password</label>
+                            <input
+                                name="password"
+                                type="password"
+                                required
+                                autocomplete="current-password"
+                            >
+
+                            <div class="err" id="err" role="alert"></div>
+
+                            <button class="btn" style="margin-top:6px">
+                                Masuk
+                            </button>
+                        </form>
+
+                        <small>Akun demo: admin / admin123</small>
+                    </main>
+                </div>
+            `;
+
+            mkVanta('#vlogin');
+
+            anim(
+                '.login',
+                {
+                    opacity: [0, 1],
+                    transform: ['translateY(24px)', 'none']
+                },
+                {
+                    duration: .7
+                }
+            );
+
+            document.getElementById('loginForm').onsubmit = e => {
+                e.preventDefault();
+
+                let f = new FormData(e.target);
+
+                if (
+                    f.get('username') === 'admin' &&
+                    f.get('password') === 'admin123'
+                ) {
+                    loggedIn = true;
+
+                    try {
+                        sessionStorage.setItem('waLogin', '1');
+                    } catch (x) {}
+
+                    render();
+                } else {
+                    document.getElementById('err').textContent =
+                        'Username atau password salah. Coba lagi.';
+
+                    anim(
+                        '.login',
+                        {
+                            transform: [
+                                'translateX(0)',
+                                'translateX(-8px)',
+                                'translateX(8px)',
+                                'translateX(0)'
+                            ]
+                        },
+                        {
+                            duration: .3
+                        }
+                    );
+                }
+            };
+        }
+
+        function render() {
+            if (!loggedIn) return login();
+
+            killFx();
+
+            let t = totals(today());
+            let total = t.Jajanan.income + t['Ice Cream'].income;
+            let content = '';
+
+            if (page === 'dashboard') {
+                content = `
+                    <section class="cards">
+                        ${card('Total pendapatan hari ini', rupiah(total))}
+                        ${card('Pendapatan jajanan', rupiah(t.Jajanan.income), t.Jajanan.qty + ' item')}
+                        ${card('Pendapatan ice cream', rupiah(t['Ice Cream'].income), t['Ice Cream'].qty + ' item')}
+                        ${card('Total stok', db.products.reduce((a, p) => a + p.stock, 0))}
+                    </section>
+                `;
+            }
+
+            if (page === 'products') {
+                content = `
+                    <section class="panel reveal">
+                        <h2>Tambah barang</h2>
+
+                        <form id="productForm">
+                            <label>Nama barang</label>
+                            <input name="name" required>
+
+                            <label>Kategori</label>
+                            <select name="category">
+                                <option>Jajanan</option>
+                                <option>Ice Cream</option>
+                            </select>
+
+                            <label>Harga jual</label>
+                            <input type="number" name="price" min="0" required>
+
+                            <label>Stok awal</label>
+                            <input
+                                type="number"
+                                name="stock"
+                                min="0"
+                                value="0"
+                                required
+                            >
+
+                            <button class="btn">Simpan barang</button>
+                        </form>
+                    </section>
+                `;
+            }
+
+            if (page === 'stock') {
+                content = `
+                    <section class="panel reveal">
+                        <h2>Catat stok masuk</h2>
+
+                        ${
+                            db.products.length
+                            ? `
+                                <form id="stockForm">
+                                    <label>Barang</label>
+                                    <select name="productId" required>
+                                        ${productOptions()}
+                                    </select>
+
+                                    <label>Jumlah masuk</label>
+                                    <input
+                                        type="number"
+                                        name="qty"
+                                        min="1"
+                                        required
+                                    >
+
+                                    <label>Keterangan</label>
+                                    <input name="note">
+
+                                    <button class="btn">Simpan stok</button>
+                                </form>
+                            `
+                            : `
+                                <p class="empty">
+                                    Tambahkan barang dulu lewat menu Data Barang.
+                                </p>
+                            `
+                        }
+                    </section>
+                `;
+            }
+
+            if (page === 'sales') {
+                content = `
+                    <section class="panel reveal">
+                        <h2>Catat penjualan</h2>
+
+                        ${
+                            db.products.length
+                            ? `
+                                <form id="saleForm">
+                                    <label>Barang</label>
+                                    <select name="productId" required>
+                                        ${productOptions()}
+                                    </select>
+
+                                    <label>Jumlah terjual</label>
+                                    <input
+                                        type="number"
+                                        name="qty"
+                                        min="1"
+                                        required
+                                    >
+
+                                    <button class="btn">Simpan penjualan</button>
+                                </form>
+                            `
+                            : `
+                                <p class="empty">
+                                    Tambahkan barang dulu lewat menu Data Barang.
+                                </p>
+                            `
+                        }
+                    </section>
+                `;
+            }
+
+            if (page === 'report') {
+                let r = totals(reportDate);
+
+                content = `
+                    <section class="panel reveal">
+                        <h2>Rekap pendapatan harian</h2>
+
+                        <form class="dateform" id="dateForm">
+                            <input
+                                type="date"
+                                name="date"
+                                value="${reportDate}"
+                            >
+
+                            <button class="btn">Tampilkan</button>
+                        </form>
+
+                        <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+                            ${card('Pendapatan jajanan', rupiah(r.Jajanan.income), r.Jajanan.qty + ' item')}
+                            ${card('Pendapatan ice cream', rupiah(r['Ice Cream'].income), r['Ice Cream'].qty + ' item')}
+                            ${card('Total pendapatan', rupiah(r.Jajanan.income + r['Ice Cream'].income))}
+                        </div>
+                    </section>
+                `;
+            }
+
+            if (page === 'dashboard' || page === 'products') {
+                let a = page === 'products';
+
+                content += `
+                    <section class="panel reveal">
+                        <h2>Daftar barang dan stok</h2>
+
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nama barang</th>
+                                        <th>Kategori</th>
+                                        <th>Harga</th>
+                                        <th>Stok</th>
+                                        ${a ? '<th>Aksi</th>' : ''}
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${productRows(a)}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `;
+            }
+
+            if (page === 'sales' || page === 'report') {
+                content += `
+                    <section class="panel reveal">
+                        <h2>
+                            Rincian transaksi ${page === 'sales' ? 'hari ini' : 'harian'}
+                        </h2>
+
+                        <div class="tablewrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Waktu</th>
+                                        <th>Nota</th>
+                                        <th>Barang</th>
+                                        <th>Kategori</th>
+                                        <th>Jumlah</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    ${salesTable(page === 'report' ? reportDate : today())}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                `;
+            }
+
+            let mod = '';
+
+            if (modal && modal.type === 'edit') {
+                let p = db.products.find(x => x.id === modal.id);
+
+                if (p) {
+                    mod = `
+                        <div class="modalbg" id="mbg">
+                            <div class="modal" role="dialog" aria-modal="true">
+                                <h2>Edit barang</h2>
+
+                                <form id="editForm">
+                                    <label>Nama barang</label>
+                                    <input
+                                        name="name"
+                                        required
+                                        value="${esc(p.name)}"
+                                    >
+
+                                    <label>Kategori</label>
+                                    <select name="category">
+                                        <option${p.category === 'Jajanan' ? ' selected' : ''}>
+                                            Jajanan
+                                        </option>
+                                        <option${p.category === 'Ice Cream' ? ' selected' : ''}>
+                                            Ice Cream
+                                        </option>
+                                    </select>
+
+                                    <label>Harga jual</label>
+                                    <input
+                                        type="number"
+                                        name="price"
+                                        min="0"
+                                        required
+                                        value="${p.price}"
+                                    >
+
+                                    <label>Stok</label>
+                                    <input
+                                        type="number"
+                                        name="stock"
+                                        min="0"
+                                        required
+                                        value="${p.stock}"
+                                    >
+
+                                    <div class="row">
+                                        <button
+                                            type="button"
+                                            class="btn ghost"
+                                            onclick="closeModal()"
+                                        >
+                                            Batal
+                                        </button>
+
+                                        <button class="btn">
+                                            Simpan perubahan
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            if (modal && modal.type === 'del') {
+                let p = db.products.find(x => x.id === modal.id);
+
+                if (p) {
+                    mod = `
+                        <div class="modalbg" id="mbg">
+                            <div class="modal" role="dialog" aria-modal="true">
+                                <h2>Hapus ${esc(p.name)}?</h2>
+
+                                <p>
+                                    Barang ini akan dihapus dari daftar.
+                                    Riwayat penjualannya tetap tersimpan.
+                                </p>
+
+                                <div class="row">
+                                    <button class="btn ghost" onclick="closeModal()">
+                                        Batal
+                                    </button>
+
+                                    <button class="btn" data-id="${esc(String(p.id))}" onclick="doDel(this.dataset.id)">
+                                        Hapus barang
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            document.body.className = '';
+
+            document.getElementById('app').innerHTML = `
+                <div
+                    class="bgshape"
+                    data-s="-140"
+                    style="width:380px;height:380px;right:-120px;top:30%"
+                ></div>
+
+                <div
+                    class="bgshape"
+                    data-s="-260"
+                    style="width:240px;height:240px;left:20%;top:70%;background:var(--orange);opacity:.08"
+                ></div>
+
+                <span
+                    class="bgimg"
+                    data-s="-90"
+                    style="right:6%;top:14%;width:120px;rotate:12deg"
+                >${CONE}</span>
+
+                <span
+                    class="bgimg"
+                    data-s="-150"
+                    style="left:14%;top:52%;width:100px;rotate:-10deg"
+                >${CHIPS}</span>
+
+                <span
+                    class="bgimg"
+                    data-s="-60"
+                    style="right:18%;bottom:6%;width:160px"
+                >${WAFER}</span>
+
+                <span
+                    class="bgimg"
+                    data-s="-200"
+                    style="left:32%;top:20%;width:64px;rotate:15deg"
+                >${POP}</span>
+
+                <span
+                    class="bgimg"
+                    data-s="-120"
+                    style="left:5%;bottom:5%;width:90px;rotate:-14deg"
+                >${CONE}</span>
+
+                <span
+                    class="bgimg"
+                    data-s="-170"
+                    style="right:40%;top:46%;width:80px;rotate:8deg"
+                >${CHIPS}</span>
+
+                <nav class="rail" aria-label="Menu utama">
+                    <div class="logo">
+                        <span style="display:block;width:24px">${CONE}</span>
+                    </div>
+
+                    ${NAV.map(n => railBtn(n[0], n[1])).join('')}
+                </nav>
+
+                <div class="pill">
+                    <b>Warung Annisa</b>
+
+                    <small>
+                        ${TITLES[page]} · ${new Date().toLocaleDateString('id-ID')}
+                    </small>
+
+                    <button onclick="logout()">Keluar</button>
+                </div>
+
+                <main>
+                    <section class="hero">
+                        <div id="hero"></div>
+
+                        <div
+                            class="px"
+                            data-s="-60"
+                            style="right:9%;top:22px"
+                        >
+                            <span style="display:block;width:78px">${CONE}</span>
+                        </div>
+
+                        <div
+                            class="px"
+                            data-s="-120"
+                            style="right:22%;bottom:-14px"
+                        >
+                            <span style="display:block;width:70px">${CHIPS}</span>
+                        </div>
+
+                        <div
+                            class="px"
+                            data-s="-30"
+                            style="right:3%;bottom:20px"
+                        >
+                            <span style="display:block;width:84px">${WAFER}</span>
+                        </div>
+
+                        <div class="hero-in">
+                            <h1>${TITLES[page]}</h1>
+                            <p>${SUB[page]}</p>
+                        </div>
+                    </section>
+
+                    ${content}
+
+                    <footer>
+                        Warung Annisa · Sistem pencatatan stok dan pendapatan
+                    </footer>
+                </main>
+
+                ${mod}
+            `;
+
+            bindForms();
+            initFx();
+        }
+
+        function initFx() {
+            mkVanta('#hero');
+
+            if (!window.gsap) return;
+
+            const rm = matchMedia(
+                '(prefers-reduced-motion:reduce)'
+            ).matches;
+
+            if (rm) return;
+
+            if (window.ScrollTrigger) {
+                gsap.registerPlugin(ScrollTrigger);
+
+                gsap.utils.toArray('.px').forEach(el => {
+                    gsap.to(el, {
+                        y: Number(el.dataset.s),
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: '.hero',
+                            start: 'top top',
+                            end: 'bottom top',
+                            scrub: true
+                        }
+                    });
+                });
+
+                gsap.to('.hero-in', {
+                    y: 50,
+                    opacity: .2,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '.hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                });
+
+                gsap.utils.toArray('.bgshape,.bgimg').forEach(el => {
+                    gsap.to(el, {
+                        y: Number(el.dataset.s),
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: document.body,
+                            start: 'top top',
+                            end: 'bottom bottom',
+                            scrub: true
+                        }
+                    });
+                });
+
+                ScrollTrigger.batch('.reveal', {
+                    start: 'top 92%',
+                    once: true,
+                    onEnter: b => {
+                        gsap.fromTo(
+                            b,
+                            {
+                                y: 34,
+                                opacity: 0
+                            },
+                            {
+                                y: 0,
+                                opacity: 1,
+                                duration: .7,
+                                stagger: .09,
+                                ease: 'power3.out'
+                            }
+                        );
+                    }
+                });
+            }
+
+            const h = document.querySelector('.hero');
+
+            h && h.addEventListener('mousemove', e => {
+                let r = h.getBoundingClientRect();
+                let x = (e.clientX - r.left) / r.width - .5;
+                let y = (e.clientY - r.top) / r.height - .5;
+
+                gsap.to('.px span', {
+                    x: x * -30,
+                    y: y * -20,
+                    duration: .8,
+                    ease: 'power2.out'
+                });
+            });
+
+            anim(
+                '.rail',
+                {
+                    opacity: [0, 1],
+                    transform: [
+                        'translateY(-50%) translateX(-20px)',
+                        'translateY(-50%) translateX(0)'
+                    ]
+                },
+                {
+                    duration: .6
+                }
+            );
+        }
+
+        function go(p) {
+            page = p;
+            window.scrollTo(0, 0);
+            render();
+        }
+
+        function logout() {
+            loggedIn = false;
+
+            try {
+                sessionStorage.removeItem('waLogin');
+            } catch (e) {}
+
+            login();
+        }
+
+        function findProduct(id) {
+            return db.products.find(p => String(p.id) === String(id));
+        }
+
+        function showModal() {
+            render();
+
+            const m = document.querySelector('.modal');
+
+            if (m) {
+                anim(
+                    m,
+                    {
+                        opacity: [0, 1],
+                        transform: ['scale(.94) translateY(10px)', 'none']
+                    },
+                    { duration: .3 }
+                );
+
+                // jaga-jaga kalau animasi gagal, kotak tetap terlihat
+                setTimeout(() => {
+                    m.style.opacity = '';
+                    m.style.transform = '';
+                }, 450);
+            }
+        }
+
+        function openEdit(id) {
+            const p = findProduct(id);
+            if (!p) return;
+
+            modal = { type: 'edit', id: p.id };
+            showModal();
+        }
+
+        function openDel(id) {
+            const p = findProduct(id);
+            if (!p) return;
+
+            modal = { type: 'del', id: p.id };
+            showModal();
+        }
+
+        function closeModal() {
+            modal = null;
+            render();
+        }
+
+        function doDel(id) {
+            db.products = db.products.filter(p => String(p.id) !== String(id));
+
+            save();
+            modal = null;
+            render();
+
+            toast('Barang berhasil dihapus.');
+        }
+
+        function bindForms() {
+            document.getElementById('mbg')?.addEventListener('click', e => {
+                if (e.target.id === 'mbg') {
+                    closeModal();
+                }
+            });
+
+            document.getElementById('productForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+
+                let f = new FormData(e.target);
+
+                db.products.push({
+                    id: Date.now(),
+                    name: f.get('name').trim(),
+                    category: f.get('category'),
+                    price: Number(f.get('price')),
+                    stock: Number(f.get('stock'))
+                });
+
+                save();
+                render();
+
+                toast('Barang berhasil ditambahkan.');
+            });
+
+            document.getElementById('editForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+
+                let f = new FormData(e.target);
+                let p = db.products.find(x => x.id === modal.id);
+
+                if (!p) return;
+
+                p.name = f.get('name').trim();
+                p.category = f.get('category');
+                p.price = Number(f.get('price'));
+                p.stock = Number(f.get('stock'));
+
+                save();
+                modal = null;
+                render();
+
+                toast('Perubahan barang tersimpan.');
+            });
+
+            document.getElementById('stockForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+
+                let f = new FormData(e.target);
+
+                let p = db.products.find(
+                    x => x.id === Number(f.get('productId'))
+                );
+
+                let qty = Number(f.get('qty'));
+
+                if (!p || qty < 1) return;
+
+                p.stock += qty;
+
+                db.movements.push({
+                    productId: p.id,
+                    qty,
+                    note: f.get('note'),
+                    date: today()
+                });
+
+                save();
+                render();
+
+                toast('Stok masuk berhasil dicatat.');
+            });
+
+            document.getElementById('saleForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+
+                let f = new FormData(e.target);
+
+                let p = db.products.find(
+                    x => x.id === Number(f.get('productId'))
+                );
+
+                let qty = Number(f.get('qty'));
+
+                if (!p || qty < 1) return;
+
+                if (p.stock < qty) {
+                    toast('Stok tidak cukup. Sisa stok ' + p.stock + '.', true);
+                    return;
+                }
+
+                let now = new Date();
+
+                let inv = 'INV-' +
+                    now.toISOString()
+                        .replace(/[-:T.Z]/g, '')
+                        .slice(0, 14) +
+                    '-' +
+                    Math.floor(100 + Math.random() * 900);
+
+                p.stock -= qty;
+
+                db.sales.push({
+                    invoice: inv,
+                    productId: p.id,
+                    name: p.name,
+                    category: p.category,
+                    qty,
+                    subtotal: p.price * qty,
+                    date: today(),
+                    time: now.toLocaleString('id-ID')
+                });
+
+                save();
+                render();
+
+                toast('Penjualan tersimpan: ' + inv);
+            });
+
+            document.getElementById('dateForm')?.addEventListener('submit', e => {
+                e.preventDefault();
+
+                reportDate = new FormData(e.target).get('date') || today();
+
+                render();
+            });
+        }
+
+        document.addEventListener('click', e => {
+            const b = e.target.closest('[data-act]');
+            if (!b) return;
+
+            if (b.dataset.act === 'edit') openEdit(b.dataset.id);
+            if (b.dataset.act === 'del') openDel(b.dataset.id);
+        });
+
+        document.addEventListener('pointerdown', e => {
+            let b = e.target.closest('.btn,.mini,.pill button');
+
+            b && anim(
+                b,
+                {
+                    transform: [
+                        'scale(1)',
+                        'scale(.94)',
+                        'scale(1)'
+                    ]
+                },
+                {
+                    duration: .25
+                }
+            );
+        });
+
+        try {
+            if (
+                window.Lenis &&
+                window.gsap &&
+                window.ScrollTrigger &&
+                !matchMedia('(prefers-reduced-motion:reduce)').matches
+            ) {
+                const lenis = new Lenis({
+                    duration: 1.1,
+                    smoothWheel: true
+                });
+
+                lenis.on('scroll', ScrollTrigger.update);
+
+                gsap.ticker.add(t => lenis.raf(t * 1000));
+                gsap.ticker.lagSmoothing(0);
+            }
+        } catch (e) {}
+
+        render();
+    </script>
+</body>
+</html>
